@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video to MP3 Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Video to MP3</h1>
+
+    <div id="mainContent" class="main-content">
+      <input type="file" id="videoInput" name="video" accept="video/*" hidden>
+      <button id="addBtn" class="btn-primary" onclick="document.getElementById('videoInput').click()">
+        + Add Video
+      </button>
+
+      <div id="fileInfo" class="file-info hidden">
+        <p id="fileName"></p>
+        <button id="convertBtn" class="btn-primary">Convert to MP3</button>
+        <button id="changeBtn" class="btn-secondary" onclick="changeFile()">Change File</button>
+      </div>
+
+      <div id="processing" class="processing hidden">
+        <p>Converting...</p>
+        <div class="spinner"></div>
+      </div>
+
+      <div id="success" class="success hidden">
+        <p>✓ Conversion Complete!</p>
+        <p id="successFilename" style="font-size: 14px; color: #666; margin: 10px 0;"></p>
+        <button id="downloadBtn" class="btn-primary">Download MP3</button>
+        <button class="btn-secondary" onclick="resetForm()">Convert Another</button>
+      </div>
+
+      <div id="error" class="error hidden">
+        <p id="errorMsg"></p>
+        <button class="btn-primary" onclick="resetForm()">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
